@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <base target="_top">
+  <title>Heligaudi – Mitgliedschaft</title>
+  <link rel="icon" type="image/png" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest-antrag.webmanifest">
+  <meta name="theme-color" content="#2f6fad">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <script>window.VEREIN_API = "https://script.google.com/macros/s/AKfycbyU0tmU1YIgnoDSQPGboCSxMy9kQigrSKfON71GPE7yayNTXOZlsadgmJ5t0IVmuPAGyA/exec";</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --blau: #2f6fad;
+      --blau-dunkel: #1d4f7f;
+      --blau-hell: #eef6fd;
+      --gruen: #2f7d4a;
+      --gruen-hell: #eef8f1;
+      --rot: #b33a3a;
+      --rot-hell: #fff0f0;
+      --gelb: #9a6a00;
+      --gelb-hell: #fff8df;
+      --text: #24313d;
+      --muted: #6c7884;
+      --rand: #d8e0e7;
+      --bg: #f5f7fa;
+      --weiss: #fff;
+      --shadow: 0 8px 24px rgba(30,55,75,.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--weiss);
+      border: 1px solid var(--rand);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .app-kopf {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 8px;
+    }
+
+    .app-kopf-text { flex: 1; min-width: 0; }
+
+    .vereinslogo {
+      width: 150px;
+      max-width: 32%;
+      max-height: 96px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 27px;
+      line-height: 1.18;
+    }
+
+    h2 {
+      margin: 32px 0 18px;
+      font-size: 19px;
+      border-bottom: 1px solid var(--rand);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+
+    p { line-height: 1.5; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feld {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .span-2 { grid-column: 1 / -1; }
+
+    label {
+      font-weight: 650;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .pflicht { color: #c5221f; font-weight: 800; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 15px;
+      border: 1px solid #bcc7d0;
+      border-radius: 8px;
+      background: white;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(47,111,173,.16);
+      border-color: var(--blau);
+    }
+
+    input[type="file"] { padding: 9px; }
+    input:disabled, select:disabled { background: #f3f5f7; color: #4f5c68; }
+
+    .hinweis-wichtig { font-size: 16px !important; font-weight: 700; color: var(--text, #222) !important; }
+    #nachreichListe .feld + .feld { margin-top: 14px; }
+
+    .hinweis {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .info, .warnung, .kostenbox, .testbereich {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      line-height: 1.5;
+    }
+
+    .info { background: #f5f7fa; border: 1px solid #e2e8ed; }
+    .warnung { background: var(--gelb-hell); border: 1px solid #eadca5; color: #705000; }
+    .kostenbox { background: var(--gruen-hell); border: 1px solid #cfe5d5; }
+    .testbereich { background: #fff8e1; border: 1px dashed #c79a28; }
+
+    .info a, .dokument-check a { color: #185abc; font-weight: 700; }
+
+    .conditional { margin-top: 20px; }
+    .hidden { display: none !important; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--blau-hell);
+      color: var(--blau-dunkel);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .kosten-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .kosten-wert {
+      padding: 13px;
+      background: white;
+      border: 1px solid #d9e8dd;
+      border-radius: 9px;
+    }
+
+    .kosten-wert .k { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+    .kosten-wert .v { font-size: 20px; font-weight: 800; color: var(--gruen); }
+
+    .kosten-details {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #50615a;
+      line-height: 1.5;
+    }
+
+    .dokument-bestaetigung {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .dokument-check, .pflicht-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .dokument-check input[type="checkbox"],
+    .pflicht-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      padding: 0;
+      flex: 0 0 auto;
+    }
+
+    .unterschrift-box {
+      margin-top: 10px;
+      border: 1px solid #bbb;
+      border-radius: 9px;
+      background: white;
+      overflow: hidden;
+    }
+
+    .unterschrift-box.fehler { border: 2px solid var(--rot); }
+
+    .unterschrift-canvas {
+      display: block;
+      width: 100%;
+      height: 175px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .button-klein, .button-test, .button-pruefen {
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: .15s ease;
+    }
+
+    .button-klein {
+      margin-top: 9px;
+      padding: 8px 12px;
+      border: 1px solid #b8c1ca;
+      background: white;
+      color: var(--text);
+    }
+
+    .button-test {
+      padding: 8px 12px;
+      border: 1px solid #c79a28;
+      background: white;
+      color: #57430c;
+    }
+
+    .button-pruefen {
+      padding: 13px 20px;
+      border: 0;
+      background: var(--blau);
+      color: white;
+      font-size: 16px;
+    }
+
+    .button-pruefen:hover:not(:disabled) { background: var(--blau-dunkel); }
+    .button-pruefen:disabled { opacity: .6; cursor: not-allowed; }
+
+    .testbuttons, .button-bereich {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .button-bereich { margin-top: 28px; }
+
+    .pruefmeldung {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 9px;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .pruefmeldung.ok { display: block; color: #176536; background: #e6f4ea; }
+    .pruefmeldung.fehler { display: block; color: #962a2a; background: #fce8e6; }
+    .pruefmeldung.warnung { display: block; color: #705000; background: var(--gelb-hell); }
+
+    .feld-fehlt { border-color: var(--rot) !important; outline: 1px solid var(--rot); }
+    .fehlt-liste { margin: 8px 0 0; padding-left: 20px; }
+    .fehlt-liste button { border: 0; background: none; padding: 3px 0; font: inherit; color: inherit; text-decoration: underline; text-align: left; cursor: pointer; }
+
+    .iban-status { margin-top: 6px; font-size: 13px; }
+    .iban-status.ok { color: #137333; }
+    .iban-status.fehler { color: #b3261e; }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(245,247,250,.78);
+      z-index: 999;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .loading-overlay.aktiv { display: grid; }
+
+    .loading-card {
+      max-width: 430px;
+      background: white;
+      border: 1px solid var(--rand);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      line-height: 1.5;
+    }
+
+    .button-zweit {
+      padding: 13px 20px;
+      border: 2px solid var(--blau);
+      border-radius: 8px;
+      background: white;
+      color: var(--blau-dunkel);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .15s ease;
+    }
+
+    .button-zweit:hover { background: var(--blau-hell); }
+
+    .nur-druck { display: none; }
+
+    @media (max-width: 680px) {
+      body { padding: 10px; }
+      .container { padding: 20px; }
+      .grid, .kosten-grid { grid-template-columns: 1fr; }
+      .span-2 { grid-column: auto; }
+      .app-kopf { gap: 12px; }
+      .vereinslogo { width: 105px; max-width: 34%; }
+      h1 { font-size: 23px; }
+      .button-bereich { flex-direction: column; }
+      .button-bereich .button-pruefen,
+      .button-bereich .button-zweit { width: 100%; }
+    }
+
+    /* ---------- Druckansicht („Antrag drucken“) ---------- */
+    /* Rand oben/unten 0: dann druckt der Browser keine Kopf-/Fußzeilen (Datum, Adresse,
+       Seitenzahl). Den Abstand oben/unten macht body selbst, auf jeder Seite. */
+    @page { size: A4; margin: 0 14mm; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+      html, body { background: white; }
+      body { margin: 0; padding: 14mm 0 16mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-size: 10.5pt; color: #000; }
+
+      .container {
+        max-width: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .nur-druck { display: block; }
+      .nur-druck.hidden { display: none !important; }
+
+      .nur-bildschirm,
+      .button-bereich,
+      .button-klein,
+      .button-test,
+      .testbereich,
+      .pruefmeldung,
+      .loading-overlay,
+      #papierHinweis,
+      #nachreichBereich,
+      #startFehler,
+      #dmfvInfoLink,
+      .unterschrift-box { display: none !important; }
+
+      h1 { font-size: 17pt; margin-bottom: 4px; }
+      h2 {
+        font-size: 12pt;
+        margin: 16px 0 8px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #000;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      p { margin: 4px 0; }
+
+      .app-kopf { margin-bottom: 4px; }
+      .vereinslogo { width: 110px; max-height: 70px; }
+
+      .druck-kopf {
+        margin-top: 6px;
+        font-size: 9.5pt;
+        line-height: 1.45;
+      }
+      .druck-kopf strong { font-size: 10.5pt; }
+
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; }
+      .kosten-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .span-2 { grid-column: 1 / -1; }
+      .conditional { margin-top: 8px; }
+
+      .feld, .kostenbox, .info, .warnung, .pflicht-check, .dokument-check,
+      .druck-unterschrift, #sepaMandatstext, #kostenBereich { break-inside: avoid; page-break-inside: avoid; }
+
+      label { font-weight: 700; font-size: 9pt; margin-bottom: 1px; color: #333; }
+      .pflicht { color: #000; }
+      .hinweis { font-size: 8.5pt; color: #444; margin-top: 2px; }
+      .hinweis-wichtig { font-size: 10.5pt !important; color: #000 !important; }
+
+      /* Eingabefelder wie ausgefüllte Formularzeilen darstellen */
+      input, select, textarea {
+        border: 0;
+        border-bottom: 1px solid #777;
+        border-radius: 0;
+        background: transparent !important;
+        color: #000 !important;
+        padding: 2px 0 3px;
+        font-size: 10.5pt;
+        min-height: 22px;
+        -webkit-appearance: none;
+        appearance: none;
+        box-shadow: none;
+        outline: none;
+      }
+      input::placeholder { color: transparent; }
+      input::-webkit-calendar-picker-indicator { display: none; }
+      select.druck-leerwert { color: transparent !important; }
+      input[type="file"] { display: none; }
+      input[type="checkbox"] {
+        -webkit-appearance: checkbox;
+        appearance: auto;
+        width: 14px;
+        height: 14px;
+        min-height: 0;
+        border: 0;
+      }
+
+      .druck-datei { font-size: 10pt; padding: 2px 0 3px; border-bottom: 1px solid #777; min-height: 22px; }
+
+      .info, .warnung, .kostenbox {
+        background: white !important;
+        border: 1px solid #999;
+        color: #000;
+        padding: 8px 10px;
+        margin-top: 8px;
+      }
+      .kosten-wert { border: 1px solid #bbb; padding: 6px 8px; }
+      .kosten-wert .v { font-size: 13pt; color: #000; }
+      .kosten-details { color: #000; font-size: 9pt; }
+      .info a, .dokument-check a { color: #000; }
+
+      #sepaMandatstext { color: #000; font-size: 9pt; }
+
+      /* Unterschriften */
+      .druck-unterschrift { margin-top: 10px; }
+      .druck-signatur-bild { display: block; max-width: 260px; max-height: 70px; margin-bottom: -6px; }
+      .druck-signatur-bild.hidden { display: none !important; }
+      .druck-signatur-hinweis { font-size: 8.5pt; color: #444; margin-bottom: 2px; }
+      .druck-zeilen { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; margin-top: 28px; }
+      .druck-zeile { border-top: 1px solid #000; padding-top: 3px; font-size: 8.5pt; color: #333; }
+
+      .druck-fuss { margin-top: 18px; font-size: 8.5pt; color: #444; border-top: 1px solid #bbb; padding-top: 6px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+<form id="aufnahmeForm" novalidate>
+
+  <div class="app-kopf">
+    <div class="app-kopf-text">
+      <h1 id="seitenTitel">Aufnahmeantrag Heligaudi</h1>
+      <p id="seitenText">Bitte fülle die folgenden Angaben vollständig aus.</p>
+      <div class="hinweis nur-bildschirm">Mit <span class="pflicht">*</span> gekennzeichnete Felder sind Pflichtfelder.</div>
+      <div id="druckKopf" class="nur-druck druck-kopf">
+        <strong>Heligaudi</strong><span id="druckGlaeubiger"></span><br>
+        Ausgedruckt am <span id="druckDatum"></span> · <span id="druckStatus">Noch nicht online abgesendet</span>
+      </div>
+      <div id="papierHinweis" class="hinweis hidden" style="margin-top:6px;">Lieber auf Papier? <a id="papierLink" href="#" target="_blank" rel="noopener noreferrer">Formular zum Ausdrucken</a></div>
+    </div>
+    <img class="vereinslogo" src="logo.png" alt="Heligaudi">
+  </div>
+
+  <h2>Persönliche Daten</h2>
+  <div class="grid">
+    <div class="feld">
+      <label for="vorname">Vorname <span class="pflicht">*</span></label>
+      <input id="vorname" type="text" autocomplete="given-name" required>
+    </div>
+    <div class="feld">
+      <label for="nachname">Nachname <span class="pflicht">*</span></label>
+      <input id="nachname" type="text" autocomplete="family-name" required>
+    </div>
+    <div class="feld">
+      <label for="geburtsdatum">Geburtsdatum <span class="pflicht">*</span></label>
+      <input id="geburtsdatum" type="date" required>
+    </div>
+    <div class="feld">
+      <label for="beitragskategorie">Beitragskategorie <span class="pflicht">*</span></label>
+      <select id="beitragskategorie" required>
+        <option value="">Bitte auswählen</option>
+        <option value="Erwachsener">Erwachsener</option>
+        <option value="Jugendlicher">Jugendlicher</option>
+      </select>
+      <div id="beitragsHinweis" class="hinweis"></div>
+    </div>
+    <div class="feld">
+      <label for="strasse">Straße <span class="pflicht">*</span></label>
+      <input id="strasse" type="text" autocomplete="address-line1" required>
+    </div>
+    <div class="feld">
+      <label for="hausnummer">Hausnummer <span class="pflicht">*</span></label>
+      <input id="hausnummer" type="text" required>
+    </div>
+    <div class="feld">
+      <label for="plz">PLZ <span class="pflicht">*</span></label>
+      <input id="plz" type="text" inputmode="numeric" autocomplete="postal-code" required>
+    </div>
+    <div class="feld">
+      <label for="ort">Ort <span class="pflicht">*</span></label>
+      <input id="ort" type="text" autocomplete="address-level2" required>
+    </div>
+    <div class="feld">
+      <label for="email">E-Mail <span class="pflicht">*</span></label>
+      <input id="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="feld">
+      <label for="telefon">Telefon <span class="pflicht">*</span></label>
+      <input id="telefon" type="tel" autocomplete="tel" required>
+    </div>
+  </div>
+
+  <div id="schuelerNachweisBereich" class="conditional hidden">
+    <div class="info">
+      <strong>Schul-/Ausbildungsnachweis</strong>
+      <div id="schuelerNachweisText" class="hinweis"></div>
+      <div class="grid" style="margin-top:14px;">
+        <div class="feld">
+          <label for="schuelerAzubiNachweis">Nachweis hochladen <span class="pflicht">*</span></label>
+          <input id="schuelerAzubiNachweis" type="file" accept="image/*,.pdf,application/pdf">
+<div class="iban-status ok hidden nachweis-ok" id="schuelerAzubiNachweisOk"></div>
+          <div class="nur-druck druck-datei" data-datei="schuelerAzubiNachweis"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="vertreterBereich" class="conditional hidden">
+    <h2>Gesetzliche Vertretung</h2>
+    <div class="grid">
+      <div class="feld">
+        <label for="vertreterName">Name des gesetzlichen Vertreters <span class="pflicht">*</span></label>
+        <input id="vertreterName" type="text">
+      </div>
+      <div class="feld">
+        <label for="vertreterEmail">E-Mail des gesetzlichen Vertreters <span class="pflicht">*</span></label>
+        <input id="vertreterEmail" type="email">
+      </div>
+      <div class="feld">
+        <label for="vertreterTelefon">Telefon des gesetzlichen Vertreters <span class="pflicht">*</span></label>
+        <input id="vertreterTelefon" type="tel">
+      </div>
+    </div>
+    <div id="vertreterUnterschriftBereich" style="margin-top:20px;">
+      <label>Unterschrift des gesetzlichen Vertreters <span class="pflicht">*</span></label>
+      <div class="hinweis nur-bildschirm">Bitte innerhalb des Feldes mit Maus, Stift oder Finger unterschreiben.</div>
+      <div class="nur-druck druck-unterschrift" data-pad="vertreterUnterschrift">
+        <div class="druck-signatur-hinweis hidden">Digital unterschrieben:</div>
+        <img class="druck-signatur-bild hidden" alt="">
+        <div class="druck-zeilen">
+          <div class="druck-zeile">Ort, Datum</div>
+          <div class="druck-zeile">Unterschrift gesetzlicher Vertreter</div>
+        </div>
+      </div>
+      <div class="unterschrift-box" id="vertreterUnterschriftBox">
+        <canvas id="vertreterUnterschrift" class="unterschrift-canvas"></canvas>
+      </div>
+      <button type="button" class="button-klein" id="vertreterUnterschriftLoeschen">Unterschrift löschen</button>
+    </div>
+  </div>
+
+  <h2>EU-Registrierung/E-ID</h2>
+  <div id="eidBekannt" class="info hidden">
+    <div id="eidBekanntText"></div>
+  </div>
+  <div id="euAbfrage">
+  <div class="grid">
+    <div class="feld">
+      <label for="euRegistrierung">EU-Registrierung/E-ID vorhanden? <span class="pflicht">*</span></label>
+      <select id="euRegistrierung" required>
+        <option value="">Bitte auswählen</option>
+        <option value="Ja">Ja</option>
+        <option value="Nein">Nein</option>
+      </select>
+    </div>
+  </div>
+  <div id="euDetails" class="conditional hidden">
+    <div class="grid">
+      <div class="feld">
+        <label for="eID">E-ID (Nummer) <span class="pflicht">*</span></label>
+        <input id="eID" type="text" placeholder="E-ID eintragen">
+        <div class="hinweis" id="eidHinweis"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="euFehltHinweis" class="conditional hidden">
+    <div class="hinweis" id="eidBeantragenHinweis"></div>
+  </div>
+  </div>
+
+  <h2>Kenntnisnachweis</h2>
+  <div id="knBekannt" class="info hidden">
+    <div id="knBekanntText"></div>
+  </div>
+  <div id="knAbfrage">
+  <div class="grid">
+    <div class="feld">
+      <label for="kenntnisnachweis">Kenntnisnachweis vorhanden? <span class="pflicht">*</span></label>
+      <select id="kenntnisnachweis" required>
+        <option value="">Bitte auswählen</option>
+        <option value="Ja">Ja</option>
+        <option value="Nein">Nein</option>
+      </select>
+    </div>
+  </div>
+  <div id="knFehltHinweis" class="info hidden">
+    <strong>Es liegt aktuell noch kein Kenntnisnachweis vor.</strong>
+    <div style="margin-top:8px;">Der Aufnahmeantrag kann trotzdem bereits abgesendet werden. Der Kenntnisnachweis muss anschließend nachgereicht werden.</div>
+    <div id="kenntnisLinkBereich" style="margin-top:8px;"></div>
+  </div>
+  <div id="knDetails" class="conditional hidden">
+    <div class="grid">
+      <div class="feld">
+        <label for="knNachweis">Nachweis hochladen <span class="pflicht">*</span></label>
+        <input id="knNachweis" type="file" accept="image/*,.pdf,application/pdf">
+<div class="iban-status ok hidden nachweis-ok" id="knNachweisOk"></div>
+        <div class="nur-druck druck-datei" data-datei="knNachweis"></div>
+      </div>
+      <div class="feld">
+        <label for="knGueltigBis">Gültig bis <span class="pflicht">*</span></label>
+        <input id="knGueltigBis" type="date">
+        <div class="hinweis">Wir erinnern rechtzeitig vor Ablauf an die Erneuerung.</div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <h2>Dachverband</h2>
+  <div id="ueberVereinHinweis" class="info hidden"></div>
+  <div id="verbandBekannt" class="info hidden">
+    <div id="verbandBekanntText"></div>
+  </div>
+  <div id="verbandAbfrage">
+  <div class="grid" id="dachverbandFrageBereich">
+    <div class="feld">
+      <label for="dachverbandVorhanden">Bereits Mitglied in einem Dachverband? <span class="pflicht">*</span></label>
+      <select id="dachverbandVorhanden" required>
+        <option value="">Bitte auswählen</option>
+        <option value="Ja">Ja</option>
+        <option value="Nein">Nein</option>
+      </select>
+      <div class="hinweis">Mögliche Dachverbände sind DMFV, DAeC und DMO.</div>
+    </div>
+  </div>
+
+  <div id="dachverbandBestehendBereich" class="conditional hidden">
+    <div class="grid">
+      <div class="feld">
+        <label for="dachverband">Dachverband <span class="pflicht">*</span></label>
+        <select id="dachverband">
+          <option value="">Bitte auswählen</option>
+        </select>
+      </div>
+      <div class="feld">
+        <label for="mitgliedsnummerVerband">Mitgliedsnummer Verband <span class="pflicht">*</span></label>
+        <input id="mitgliedsnummerVerband" type="text">
+      </div>
+      <div class="feld" id="dachverbandNachweisFeld">
+        <label for="dachverbandNachweis">Nachweis <span class="pflicht">*</span></label>
+        <input id="dachverbandNachweis" type="file" accept="image/*,.pdf,application/pdf">
+<div class="iban-status ok hidden nachweis-ok" id="dachverbandNachweisOk"></div>
+        <div class="nur-druck druck-datei" data-datei="dachverbandNachweis"></div>
+        <div class="hinweis">Bitte Foto oder PDF des Verbands-/Versicherungsnachweises hochladen.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dmfvNeuBereich" class="conditional hidden">
+    <div class="info">
+      <strong>Noch keine Dachverbandsmitgliedschaft</strong>
+      <div style="margin-top:6px;">Da noch keine Dachverbandsmitgliedschaft besteht, kann die Mitgliedschaft beim DMFV direkt über unseren Verein abgeschlossen werden. Bei allen anderen Dachverbänden musst du dich selbst anmelden und uns die Mitgliedschaft nachweisen.</div>
+    </div>
+  </div>
+
+  <div id="dmfvEntscheidungBereich" class="conditional hidden">
+    <div class="grid">
+      <div class="feld" style="grid-column:1 / -1;">
+        <label id="dmfvEntscheidungLabel" for="versicherungUeberVerein">DMFV-Mitgliedschaft über unseren Verein abschließen? <span class="pflicht">*</span></label>
+        <select id="versicherungUeberVerein">
+          <option value="">Bitte auswählen</option>
+          <option value="Ja">Ja</option>
+          <option value="Nein">Nein</option>
+        </select>
+        <div id="dmfvMitgliedskarteHinweis" class="hinweis hidden">Bitte oben bei „Nachweis“ ein Bild deiner Mitgliedskarte hochladen.</div>
+        <div id="dmfvSelbstAnmeldenHinweis" class="hinweis hidden">Wenn du dich für einen anderen Dachverband entscheidest, musst du dich dort selbst anmelden und uns die Mitgliedschaft anschließend nachweisen.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dmfvTarifBereich" class="conditional hidden">
+    <div class="grid">
+      <div class="feld">
+        <label for="dmfvTarif">Gewünschter DMFV-Versicherungsschutz <span class="pflicht">*</span></label>
+        <select id="dmfvTarif">
+          <option value="">Bitte auswählen</option>
+          <option value="Basis">Basis</option>
+          <option value="Komfort">Komfort</option>
+          <option value="Premium">Premium</option>
+          <option value="Premium Gold">Premium Gold</option>
+        </select>
+      </div>
+    </div>
+    <div id="dmfvInfoLink" class="info"></div>
+  </div>
+
+  </div>
+
+  <div id="beginnBereich">
+    <h2>Beginn der Mitgliedschaft</h2>
+    <div class="grid">
+      <div class="feld">
+        <label for="mitgliedAb">Mitgliedschaft gewünscht ab <span class="pflicht">*</span></label>
+        <input id="mitgliedAb" type="date" required>
+        <div class="hinweis">Frei wählbar. Danach richten sich Beitragsjahr und Kosten.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="kostenBereich" class="kostenbox hidden">
+    <strong>Kostenübersicht</strong>
+    <div class="kosten-grid">
+      <div class="kosten-wert">
+        <div class="k" id="ersteTitel">Erste Zahlung</div>
+        <div id="ersteAbbuchung" class="v">—</div>
+      </div>
+      <div class="kosten-wert">
+        <div class="k" id="folgendeTitel">Danach pro Jahr</div>
+        <div id="folgendeAbbuchung" class="v">—</div>
+      </div>
+    </div>
+    <div id="kostenDetails" class="kosten-details"></div>
+  </div>
+
+  <div id="dokumentBereich">
+  <h2>Dokumente</h2>
+  <div class="info">
+    Bitte lies die hinterlegten Pflichtdokumente und bestätige jedes Dokument einzeln.
+    <div id="dokumentListe" class="dokument-bestaetigung">
+      <div class="hinweis">Dokumente werden geladen …</div>
+    </div>
+  </div>
+  </div>
+  <div id="kuendigungHinweis" class="hinweis hinweis-wichtig" style="margin-top:10px;"></div>
+
+  <h2>Wichtige Kenntnisnahme</h2>
+  <div class="warnung">
+    <label class="pflicht-check">
+      <input id="flugvoraussetzungenBestaetigt" type="checkbox" required>
+      <span id="flugvoraussetzungenText">Mir ist bekannt, dass ich ohne gültigen Kenntnisnachweis, ohne Modellflug-Haftpflichtversicherung und ohne Kennzeichnung des Modells mit meiner eID nicht fliegen darf. <span class="pflicht">*</span></span>
+    </label>
+  </div>
+
+  <div id="ueberweisungBereich">
+  <h2>Bezahlung</h2>
+  <div class="info">Du überweist den Beitrag selbst. Bitte überweise noch nichts: Nach der Aufnahme bekommst du von uns Bescheid, wie viel und bis wann.</div>
+  </div>
+
+  <div id="sepaBereich" class="hidden">
+  <h2>SEPA-Lastschriftmandat</h2>
+  <div id="bankGeaendertBereich" class="info hidden" style="margin-bottom:14px;">
+    <div id="ibanBisher" style="margin-bottom:8px;"></div>
+    <label class="pflicht-check">
+      <input id="bankGeaendert" type="checkbox">
+      <span>Meine Bankverbindung hat sich geändert (neues SEPA-Mandat erteilen)</span>
+    </label>
+  </div>
+  <div id="sepaFelder">
+  <div id="sepaMandatstext" class="hinweis" style="margin-bottom:14px;line-height:1.5;">
+  </div>
+  <div class="grid">
+    <div class="feld">
+      <label for="kontoinhaber">Kontoinhaber <span class="pflicht">*</span></label>
+      <input id="kontoinhaber" type="text" autocomplete="name" required>
+    </div>
+    <div class="feld">
+      <label for="iban">IBAN <span class="pflicht">*</span></label>
+      <input id="iban" type="text" autocomplete="off" inputmode="text" required>
+      <div id="ibanStatus" class="iban-status"></div>
+    </div>
+    <div class="feld">
+      <label for="bic">BIC <span class="pflicht">*</span></label>
+      <input id="bic" type="text" autocomplete="off" required>
+    </div>
+    <div class="feld">
+      <label for="bankname">Bankname <span class="pflicht">*</span></label>
+      <input id="bankname" type="text" required>
+    </div>
+  </div>
+
+  <div id="sepaUnterschriftBereich" style="margin-top:20px;">
+    <label>Unterschrift SEPA-Kontoinhaber <span class="pflicht">*</span></label>
+    <div class="hinweis nur-bildschirm">Bitte innerhalb des Feldes mit Maus, Stift oder Finger unterschreiben.</div>
+    <div class="nur-druck druck-unterschrift" data-pad="sepaUnterschrift">
+        <div class="druck-signatur-hinweis hidden">Digital unterschrieben:</div>
+        <img class="druck-signatur-bild hidden" alt="">
+        <div class="druck-zeilen">
+          <div class="druck-zeile">Ort, Datum</div>
+          <div class="druck-zeile">Unterschrift Kontoinhaber (SEPA-Lastschriftmandat)</div>
+        </div>
+      </div>
+      <div class="unterschrift-box" id="sepaUnterschriftBox">
+      <canvas id="sepaUnterschrift" class="unterschrift-canvas"></canvas>
+    </div>
+    <button type="button" class="button-klein" id="sepaUnterschriftLoeschen">Unterschrift löschen</button>
+  </div>
+  </div>
+  </div>
+
+  <div id="mitgliedUnterschriftBereich">
+  <h2>Unterschrift Aufnahmeantrag</h2>
+  <div>
+    <label>Unterschrift Mitglied / Antragsteller <span class="pflicht">*</span></label>
+    <div class="hinweis nur-bildschirm">Bitte innerhalb des Feldes mit Maus, Stift oder Finger unterschreiben.</div>
+    <div class="nur-druck druck-unterschrift" data-pad="mitgliedUnterschrift">
+        <div class="druck-signatur-hinweis hidden">Digital unterschrieben:</div>
+        <img class="druck-signatur-bild hidden" alt="">
+        <div class="druck-zeilen">
+          <div class="druck-zeile">Ort, Datum</div>
+          <div class="druck-zeile">Unterschrift Mitglied / Antragsteller</div>
+        </div>
+      </div>
+      <div class="unterschrift-box" id="mitgliedUnterschriftBox">
+      <canvas id="mitgliedUnterschrift" class="unterschrift-canvas"></canvas>
+    </div>
+    <button type="button" class="button-klein" id="mitgliedUnterschriftLoeschen">Unterschrift löschen</button>
+  </div>
+  </div>
+
+  <div id="papierScanBereich" class="hidden">
+    <h2>Unterschriebener Papierantrag</h2>
+    <div class="feld">
+      <label for="papierScan">Scan oder Foto des unterschriebenen Antrags <span class="pflicht">*</span></label>
+      <input id="papierScan" type="file" accept="image/*,.pdf,application/pdf">
+      <div class="nur-druck druck-datei" data-datei="papierScan"></div>
+      <div class="hinweis">Die Unterschriften stehen auf dem Papier, deshalb entfallen hier die Unterschriftsfelder.</div>
+    </div>
+  </div>
+
+  <div class="button-bereich">
+    <button type="submit" class="button-pruefen" id="sendenButton">Aufnahmeantrag absenden</button>
+    <button type="button" class="button-zweit" id="druckenButton">Antrag drucken</button>
+  </div>
+  <div class="hinweis nur-bildschirm" id="druckHinweis">Tipp: Mit „Antrag drucken“ bekommst du deinen ausgefüllten Antrag für deine Unterlagen – oder als Papierformular zum Unterschreiben.</div>
+  <div id="pruefmeldung" class="pruefmeldung"></div>
+
+  <div class="nur-druck druck-fuss">
+    Heligaudi · Aufnahmeantrag · Dieser Ausdruck ist für deine Unterlagen bzw. zum Unterschreiben auf Papier.
+  </div>
+
+</form>
+
+<div id="nachreichBereich" class="hidden">
+  <div class="app-kopf">
+    <div class="app-kopf-text">
+      <h1>Unterlagen nachreichen</h1>
+      <p id="nachreichText">Bitte reiche die angeforderten Unterlagen nach.</p>
+      <div class="hinweis">Erlaubt sind PDF und Fotos bis 15 MB.</div>
+    </div>
+  </div>
+  <div id="nachreichListe"></div>
+  <div class="button-bereich">
+    <button type="button" class="button-pruefen" id="nachreichSenden">Unterlagen absenden</button>
+  </div>
+  <div id="nachreichMeldung" class="pruefmeldung"></div>
+</div>
+
+<div id="ladeHinweis" class="pruefmeldung ok hidden">Einen Moment, dein Link wird geladen …</div>
+<div id="startFehler" class="pruefmeldung"></div>
+</div>
+
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="loading-card">
+    <strong id="loadingTitel">Antrag wird verarbeitet …</strong>
+    <div id="loadingText" class="hinweis" style="margin-top:8px;">Bitte dieses Fenster nicht schließen. Hochgeladene Bilder werden vor dem Versand verkleinert, damit das Speichern schneller geht.</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+  const form = $('aufnahmeForm');
+  const sendenButton = $('sendenButton');
+  const pruefmeldung = $('pruefmeldung');
+  const loadingOverlay = $('loadingOverlay');
+  const clientToken = 'V-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+  const LINK_TOKEN = (function () { const t = new URLSearchParams(location.search).get('t') || ''; return /^[a-f0-9]{20,128}$/.test(t) ? t : ''; })();
+  const PAPIER_TOKEN = (function () { const m = location.hash.match(/papier=([a-f0-9-]{20,128})/); if (m) history.replaceState(null, '', location.pathname + location.search); return m ? m[1] : ''; })();
+
+  // Serveraufruf: In der Google-App über google.script.run, auf der eigenen
+  // Formularseite (window.VEREIN_API gesetzt) per fetch ohne Google-Anmeldung.
+  const API_AKTION = { formularStart: 'start', berechneKostenVorschau: 'kosten', formularAbsenden: 'absenden' };
+  function server(fn, args, ok, fehler) {
+    if (!window.VEREIN_API) {
+      const r = google.script.run.withSuccessHandler(ok).withFailureHandler(fehler);
+      r[fn].apply(r, args);
+      return;
+    }
+    const anfrage = { aktion: API_AKTION[fn] };
+    if (fn === 'formularStart') { anfrage.linkToken = args[0] || ''; anfrage.papierToken = args[1] || ''; }
+    else anfrage.daten = args[0];
+    fetch(window.VEREIN_API, {
+      method: 'POST',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(anfrage)
+    })
+      .then(res => res.json())
+      .then(a => { if (a && a.ok) ok(a.ergebnis); else fehler(new Error((a && a.fehler) || 'Unbekannter Fehler')); })
+      .catch(() => fehler(new Error('Keine Verbindung zum Server. Bitte Internetverbindung prüfen und erneut versuchen.')));
+  }
+
+  let config = {
+    schuelerNachweisAbGeburtstag: 17,
+    beitragsfreiUnter: 14,
+    jugendlichBis: 25,
+    dachverbaende: ['DMFV', 'DAeC', 'DMO'],
+    dachverbandStandardBeiNeu: 'DMFV',
+    dmfvVersicherungUeberVerein: true,
+    flugvoraussetzungenHinweis: '',
+    kostenAnzeigeAktiv: true,
+    dokumente: []
+  };
+
+  // Im Abgleich: Nachweise, die schon gültig vorliegen, müssen nicht neu
+  // hochgeladen werden, solange die zugehörigen Angaben unverändert sind.
+  const NACHWEIS_FELD = {
+    knNachweis: { art: 'kn', feld: 'knGueltigBis', wert: st => st.bis },
+    dachverbandNachweis: { art: 'dachverband', feld: '', wert: () => '' },
+    schuelerAzubiNachweis: { art: 'schueler', feld: '', wert: () => '' }
+  };
+  function nachweisLiegtVor(id) {
+    const n = NACHWEIS_FELD[id];
+    if (!n || config.modus !== 'abgleich' || !config.nachweise) return false;
+    if (n.art === 'dachverband' && verbandsnummerBekannt()) return true;
+    const st = config.nachweise[n.art];
+    if (!st || !st.ok) return false;
+    return !n.feld || ($(n.feld) && $(n.feld).value.trim() === n.wert(st));
+  }
+  // „Gültig bis“: frühestens heute.
+  function heuteIso() {
+    const h = new Date(), z = n => String(n).padStart(2, '0');
+    return h.getFullYear() + '-' + z(h.getMonth() + 1) + '-' + z(h.getDate());
+  }
+  // Dachverband und Versicherung laufen immer bis 31.12.: kein Datum abfragen.
+  function jahresende() {
+    return new Date().getFullYear() + '-12-31';
+  }
+  // Ohne neuen Nachweis bleibt das bisherige Datum stehen.
+  function dachverbandBis() {
+    return $('dachverbandVorhanden').value === 'Ja' && $('dachverbandNachweis').files.length ? jahresende() : '';
+  }
+  // Abgleich: Nummer beim Verband schon hinterlegt und unverändert → keinen Nachweis abfragen.
+  function verbandsnummerBekannt() {
+    const st = config.modus === 'abgleich' && config.nachweise && config.nachweise.dachverband;
+    return !!(st && st.nummer) && $('mitgliedsnummerVerband').value.trim() === st.nummer &&
+      (!st.verband || $('dachverband').value === st.verband);
+  }
+  function ueberVereinVersichert() {
+    return config.modus === 'abgleich' && !!config.prefill && config.prefill.versicherungUeberVerein === 'Ja';
+  }
+
+  const EID_HINWEIS = 'Du findest deine Nummer nach dem Anmelden auf ' +
+    '<a href="https://uas-registration.lba-openuav.de/" target="_blank" rel="noopener">uas-registration.lba-openuav.de</a>.';
+  const EID_BEANTRAGEN = 'Du hast noch keine? Dann beantrage sie bitte hier: ' +
+    '<a href="https://uas-registration.lba-openuav.de/#/registration/uasOperator" target="_blank" rel="noopener">Registrierung beim Luftfahrt-Bundesamt (LBA)</a>.';
+
+  function deDatum(iso) {
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? m[3] + '.' + m[2] + '.' + m[1] : '';
+  }
+  function zeigeNachweisStatus(id) {
+    const hinweis = $(id + 'Ok');
+    if (!hinweis) return;
+    const vor = nachweisLiegtVor(id);
+    hinweis.classList.toggle('hidden', !vor);
+    const stern = document.querySelector('label[for="' + id + '"] .pflicht');
+    if (stern) stern.classList.toggle('hidden', vor);
+    if (!vor) return;
+    const st = config.nachweise[NACHWEIS_FELD[id].art];
+    hinweis.textContent = '✓ Liegt uns schon vor' +
+      (st.bis ? ' (gültig bis ' + deDatum(st.bis) + ')' : '') +
+      '. Nur hochladen, wenn du einen neueren Nachweis hast.';
+  }
+
+  function setRequired(id, required) {
+    const el = $(id);
+    if (!el) return;
+    if (NACHWEIS_FELD[id]) {
+      el.dataset.pflicht = required ? '1' : '';
+      if (required && nachweisLiegtVor(id)) required = false;
+      zeigeNachweisStatus(id);
+    }
+    el.required = !!required;
+  }
+  function pruefeNachweisPflicht() {
+    Object.keys(NACHWEIS_FELD).forEach(id => setRequired(id, $(id).dataset.pflicht === '1'));
+    zeigeDachverbandNachweis();
+  }
+  function zeigeDachverbandNachweis() {
+    const bekannt = nachweisLiegtVor('dachverbandNachweis');
+    show('dachverbandNachweisFeld', !bekannt);
+    if (bekannt) $('dachverbandNachweis').value = '';
+    show('dmfvMitgliedskarteHinweis', !bekannt && $('dachverbandVorhanden').value === 'Ja' &&
+      $('dachverband').value === 'DMFV' && $('versicherungUeberVerein').value === 'Nein');
+  }
+
+  function sepaAnzeigen() {
+    const abgleich = config.modus === 'abgleich' && !config.sepaImmer;
+    const mitSepa = !config.ueberweisung && (!abgleich || $('bankGeaendert').checked);
+    show('sepaBereich', !config.ueberweisung);
+    show('ueberweisungBereich', config.ueberweisung && config.modus === 'neu');
+    show('bankGeaendertBereich', abgleich);
+    show('sepaFelder', mitSepa);
+    ['kontoinhaber', 'iban', 'bic', 'bankname'].forEach(id => { $(id).required = mitSepa; });
+    if (mitSepa) setTimeout(() => sepaSignaturPad.resize(), 50);
+    return mitSepa;
+  }
+
+  function show(id, sichtbar) {
+    const el = $(id);
+    if (el) el.classList.toggle('hidden', !sichtbar);
+  }
+
+  function euro(wert) {
+    const n = Number(wert || 0);
+    return n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  }
+
+  function setMeldung(text, typ) {
+    pruefmeldung.innerHTML = text;
+    pruefmeldung.className = 'pruefmeldung ' + (typ || '');
+  }
+
+  function setLoading(an, titel, text) {
+    loadingOverlay.classList.toggle('aktiv', !!an);
+    sendenButton.disabled = !!an;
+    if (titel) $('loadingTitel').textContent = titel;
+    if (text) $('loadingText').textContent = text;
+  }
+
+  function fehlerText(err) {
+    return (err && err.message) ? err.message : String(err || 'Unbekannter Fehler');
+  }
+
+  function alterAusGeburtsdatum(iso, stichtag) {
+    if (!iso) return null;
+    const d = new Date(iso + 'T12:00:00');
+    if (Number.isNaN(d.getTime())) return null;
+    const heute = stichtag ? new Date(stichtag + 'T12:00:00') : new Date();
+    let alter = heute.getFullYear() - d.getFullYear();
+    const m = heute.getMonth() - d.getMonth();
+    if (m < 0 || (m === 0 && heute.getDate() < d.getDate())) alter--;
+    return alter;
+  }
+
+  function istMinderjaehrig() {
+    const alter = alterAusGeburtsdatum($('geburtsdatum').value);
+    return alter !== null && alter < 18;
+  }
+
+  function isoLokal(d) {
+    const z = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  }
+
+  function initMitgliedAb(papier) {
+    const feld = $('mitgliedAb');
+    const heute = new Date();
+    feld.min = papier ? isoLokal(new Date(heute.getFullYear() - 1, 0, 1)) : isoLokal(heute);
+    feld.max = isoLokal(new Date(heute.getFullYear() + 1, 11, 31));
+    if (!feld.value) feld.value = isoLokal(new Date(heute.getFullYear(), heute.getMonth() + 1, 1));
+  }
+
+  function dmfvJugendNachweisVorhanden() {
+    const feld = $('schuelerAzubiNachweis');
+    return !!(feld && feld.files && feld.files.length);
+  }
+
+  function aktualisierePersonenlogik() {
+    const alter = alterAusGeburtsdatum($('geburtsdatum').value);
+    // Für den Beitrag zählt das Alter am Eintrittstag, beim Abgleich am 1. Januar des Beitragsjahrs.
+    const beitragsAlter = alterAusGeburtsdatum($('geburtsdatum').value,
+      config.modus === 'abgleich' ? config.altersStichtag : $('mitgliedAb').value);
+    const grenze = Number(config.schuelerNachweisAbGeburtstag || 17);
+    const jugendBis = Number(config.jugendlichBis);
+    const nurAlter = grenze > jugendBis;
+    const kat = $('beitragskategorie');
+    const hinweis = $('beitragsHinweis');
+
+    if (beitragsAlter !== null && beitragsAlter > jugendBis) {
+      kat.value = 'Erwachsener';
+      kat.disabled = true;
+      hinweis.textContent = '';
+    } else if (beitragsAlter !== null && beitragsAlter < grenze) {
+      kat.value = 'Jugendlicher';
+      kat.disabled = true;
+      hinweis.textContent = beitragsAlter < Number(config.beitragsfreiUnter)
+        ? 'Unter ' + config.beitragsfreiUnter + ' Jahren ist die Mitgliedschaft im Verein kostenlos.'
+        : nurAlter ? 'Bis einschließlich ' + jugendBis + ' Jahre gilt automatisch der Jugendbeitrag.'
+        : 'Bis zum ' + grenze + '. Geburtstag gilt automatisch der Jugendbeitrag.';
+    } else {
+      kat.disabled = false;
+      hinweis.textContent = beitragsAlter !== null
+        ? 'Ab dem ' + grenze + '. Geburtstag ist für den Jugendbeitrag ein Schul- oder Ausbildungsnachweis erforderlich.'
+        : '';
+    }
+
+    const minor = alter !== null && alter < 18;
+    show('vertreterBereich', minor);
+    ['vertreterName','vertreterEmail','vertreterTelefon'].forEach(id => setRequired(id, minor));
+
+    // Das Unterschriftenfeld des gesetzlichen Vertreters ist beim Laden zunächst
+    // ausgeblendet. Dadurch hat das Canvas zu diesem Zeitpunkt noch keine echte
+    // Größe. Sobald der Bereich bei Minderjährigen sichtbar wird, wird das
+    // Signature-Pad deshalb gezielt neu auf seine sichtbare Größe gesetzt.
+    if (minor) {
+      setTimeout(() => vertreterSignaturPad.resize(), 50);
+    }
+
+    const nachweisNoetig = beitragsAlter !== null && beitragsAlter >= grenze && kat.value === 'Jugendlicher';
+    // Zählt für den Verein allein das Alter, verlangt der DMFV für seinen Jugendbeitrag ab 19 trotzdem einen Nachweis.
+    const jahr = Number(($('mitgliedAb').value || heuteIso()).slice(0, 4));
+    const alterJahresende = alterAusGeburtsdatum($('geburtsdatum').value, jahr + '-12-31');
+    const dmfvNachweis = !nachweisNoetig && nurAlter && config.modus !== 'abgleich' && $('versicherungUeberVerein').value === 'Ja' &&
+      alterJahresende > 18 && alterJahresende <= 25;
+    show('schuelerNachweisBereich', nachweisNoetig || dmfvNachweis);
+    if (!nachweisNoetig && !dmfvNachweis) $('schuelerAzubiNachweis').value = '';
+    setRequired('schuelerAzubiNachweis', nachweisNoetig);
+    document.querySelector('label[for="schuelerAzubiNachweis"] .pflicht').classList.toggle('hidden', !nachweisNoetig || nachweisLiegtVor('schuelerAzubiNachweis'));
+    $('schuelerNachweisText').textContent = nachweisNoetig
+      ? 'Bitte einen aktuellen Schul- oder Ausbildungsnachweis hochladen.'
+      : dmfvNachweis ? 'Freiwillig: Mit einem aktuellen Schul- oder Ausbildungsnachweis gilt beim DMFV der Jugendbeitrag, ohne Nachweis der Erwachsenenbeitrag.' : '';
+
+    aktualisiereKosten();
+  }
+
+  function aktualisiereEu() {
+    const ja = $('euRegistrierung').value === 'Ja';
+    show('euDetails', ja);
+    show('euFehltHinweis', $('euRegistrierung').value === 'Nein');
+    setRequired('eID', ja);
+    if (!ja) $('eID').value = '';
+  }
+
+  function zeigeBekannt(kasten, abfrage, bekannt, text) {
+    $(kasten + 'Text').textContent = bekannt ? text : '';
+    show(kasten, bekannt);
+    show(abfrage, !bekannt);
+  }
+  function aktualisiereKn() {
+    const wert = $('kenntnisnachweis').value;
+    const ja = wert === 'Ja';
+    show('knDetails', ja);
+    show('knFehltHinweis', wert === 'Nein');
+    setRequired('knNachweis', ja);
+    setRequired('knGueltigBis', ja);
+    if (!ja) {
+      $('knNachweis').value = '';
+      $('knGueltigBis').value = '';
+    }
+  }
+
+  function fuelleDachverbaende() {
+    const sel = $('dachverband');
+    const bisher = sel.value;
+    sel.innerHTML = '<option value="">Bitte auswählen</option>';
+    (config.dachverbaende || ['DMFV','DAeC','DMO']).forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      sel.appendChild(opt);
+    });
+    if (bisher) sel.value = bisher;
+  }
+
+  function aktualisiereDachverband() {
+    const vorhanden = $('dachverbandVorhanden').value;
+    const bestehend = vorhanden === 'Ja';
+    const neu = vorhanden === 'Nein';
+
+    show('dachverbandBestehendBereich', bestehend);
+    show('dmfvNeuBereich', neu);
+    setRequired('dachverband', bestehend);
+    setRequired('mitgliedsnummerVerband', bestehend);
+    setRequired('dachverbandNachweis', bestehend);
+
+    if (neu) {
+      $('dachverband').value = '';
+      $('mitgliedsnummerVerband').value = '';
+      $('dachverbandNachweis').value = '';
+      $('versicherungUeberVerein').value = '';
+      $('dmfvTarif').value = '';
+    } else if (!bestehend) {
+      $('dachverband').value = '';
+      $('versicherungUeberVerein').value = '';
+      $('dmfvTarif').value = '';
+    }
+
+    aktualisiereDmfv();
+  }
+
+  function aktualisiereDmfv() {
+    const vorhanden = $('dachverbandVorhanden').value;
+    const bestehendDmfv = vorhanden === 'Ja' && $('dachverband').value === 'DMFV';
+    const neuOhneDachverband = vorhanden === 'Nein';
+    const entscheidungSichtbar = bestehendDmfv || neuOhneDachverband;
+
+    show('dmfvEntscheidungBereich', entscheidungSichtbar);
+    // Schon beim DMFV: freiwillig, leer zählt als „Nein“. Ohne Dachverband: Pflicht.
+    setRequired('versicherungUeberVerein', neuOhneDachverband);
+
+    if (entscheidungSichtbar) {
+      $('dmfvEntscheidungLabel').innerHTML = bestehendDmfv
+        ? 'Du bist bisher einzeln oder über einen anderen Verein beim DMFV versichert. Möchtest du ab dem nächstmöglichen Zeitpunkt über unseren Verein beim DMFV versichert sein?'
+        : 'DMFV-Mitgliedschaft über unseren Verein abschließen? <span class="pflicht">*</span>';
+    } else {
+      $('versicherungUeberVerein').value = '';
+    }
+
+    const entscheidung = $('versicherungUeberVerein').value;
+    show('dmfvSelbstAnmeldenHinweis', neuOhneDachverband && entscheidung === 'Nein');
+
+    const tarifAktiv = entscheidungSichtbar && entscheidung === 'Ja';
+    show('dmfvTarifBereich', tarifAktiv);
+    setRequired('dmfvTarif', tarifAktiv);
+    if (!tarifAktiv) $('dmfvTarif').value = '';
+
+    pruefeNachweisPflicht();
+    aktualisierePersonenlogik();
+  }
+
+  function datenFuerKosten() {
+    const vorhanden = $('dachverbandVorhanden').value;
+    const versicherungUeberVerein = $('versicherungUeberVerein').value || 'Nein';
+    const dachverband = vorhanden === 'Nein'
+      ? (versicherungUeberVerein === 'Ja' ? 'DMFV' : '')
+      : $('dachverband').value;
+
+    return {
+      geburtsdatum: $('geburtsdatum').value,
+      beitragskategorie: $('beitragskategorie').value,
+      mitgliedAb: $('mitgliedAb').value,
+      dachverbandVorhanden: vorhanden,
+      dachverband: dachverband,
+      versicherungUeberVerein: versicherungUeberVerein,
+      dmfvTarif: $('dmfvTarif').value,
+      dmfvJugendNachweisVorhanden: dmfvJugendNachweisVorhanden()
+    };
+  }
+
+  let kostenTimer = null;
+  function aktualisiereKosten() {
+    if (!config.kostenAnzeigeAktiv) {
+      show('kostenBereich', false);
+      return;
+    }
+
+    clearTimeout(kostenTimer);
+    kostenTimer = setTimeout(() => {
+      const d = datenFuerKosten();
+      if (!d.beitragskategorie || !d.geburtsdatum) {
+        show('kostenBereich', false);
+        return;
+      }
+
+      server('berechneKostenVorschau', [d], res => {
+          if (!res) return;
+
+          if (res.genau === false) {
+            $('ersteAbbuchung').textContent = '—';
+            $('folgendeAbbuchung').textContent = '—';
+            $('kostenDetails').textContent = res.hinweis || 'Den genauen Beitrag bekommst du später.';
+            show('kostenBereich', true);
+            return;
+          }
+
+          $('ersteAbbuchung').textContent = euro(res.ersteAbbuchung);
+          $('folgendeAbbuchung').textContent = euro(res.folgendeAbbuchung);
+          const teile = [];
+          if (res.verein) {
+            const beitrag = res.verein.anteilig
+              ? euro(res.verein.erstesJahr) + ' anteiliger Beitrag (' + res.verein.monate + ' von 12 Monaten, voller Jahresbeitrag ' + euro(res.verein.jahresbeitrag) + ')'
+              : euro(res.verein.jahresbeitrag) + ' Jahresbeitrag';
+            teile.push(res.verein.kind ? 'Verein: unter ' + config.beitragsfreiUnter + ' Jahren kostenlos.'
+              : 'Verein: ' + beitrag + ' + ' + euro(res.verein.aufnahmegebuehr) + ' einmalige Aufnahmegebühr.');
+          }
+          if (res.dmfv) {
+            const zgAktuell = res.dmfv.zielgruppeAktuell ? ' (' + res.dmfv.zielgruppeAktuell + ')' : '';
+            const zgFolge = res.dmfv.zielgruppeFolge ? ' (' + res.dmfv.zielgruppeFolge + ')' : '';
+            teile.push(
+              'DMFV ' + (res.dmfv.tarif || '') + zgAktuell +
+              ': im ersten Jahr ' + euro(res.dmfv.erstesJahr) +
+              ', danach' + zgFolge + ' ' + euro(res.dmfv.folgejahr) + ' pro Jahr.'
+            );
+          }
+          $('kostenDetails').textContent = teile.join(' ');
+          show('kostenBereich', true);
+        }, () => {
+          $('ersteAbbuchung').textContent = '—';
+          $('folgendeAbbuchung').textContent = '—';
+          $('kostenDetails').textContent = 'Den genauen Beitrag bekommst du später.';
+          show('kostenBereich', true);
+        });
+    }, 180);
+  }
+
+  function renderDokumente() {
+    const ziel = $('dokumentListe');
+    ziel.innerHTML = '';
+    const docs = config.dokumente || [];
+
+    if (!docs.length) {
+      ziel.innerHTML = '<div class="hinweis">Aktuell sind keine Pflichtdokumente hinterlegt.</div>';
+      return;
+    }
+
+    docs.forEach((d, index) => {
+      const label = document.createElement('label');
+      label.className = 'dokument-check';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.required = true;
+      cb.className = 'dokument-check-input';
+      cb.dataset.dokumentId = d.dokumentId || '';
+
+      const span = document.createElement('span');
+      const titel = d.titel || d.dokumentId || ('Dokument ' + (index + 1));
+      span.appendChild(document.createTextNode('Ich habe '));
+      if (d.url) {
+        const a = document.createElement('a');
+        a.href = d.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = titel;
+        nimmGithubDokument(titel, a);
+        span.appendChild(a);
+      } else {
+        const strong = document.createElement('strong');
+        strong.textContent = titel;
+        span.appendChild(strong);
+      }
+      span.appendChild(document.createTextNode(' gelesen und bestätige das Dokument. '));
+      const pf = document.createElement('span');
+      pf.className = 'pflicht';
+      pf.textContent = '*';
+      span.appendChild(pf);
+
+      label.appendChild(cb);
+      label.appendChild(span);
+      ziel.appendChild(label);
+    });
+  }
+
+  function ladeKonfiguration() {
+    // Mit persönlichem Link erst nach dem Laden das passende Formular zeigen
+    // (sonst blitzt bei Nachreich-Links kurz das ganze Formular auf).
+    if (LINK_TOKEN) {
+      form.classList.add('hidden');
+      show('ladeHinweis', true);
+    }
+    server('formularStart', [LINK_TOKEN, PAPIER_TOKEN], res => {
+        show('ladeHinweis', false);
+        if (res && res.erfolg) config = Object.assign(config, res);
+        if (config.modus !== 'nachreichen') form.classList.remove('hidden');
+        if (config.logoDataUrl && !document.querySelector('.vereinslogo')) {
+          const img = document.createElement('img');
+          img.className = 'vereinslogo';
+          img.alt = config.vereinsname || '';
+          img.src = config.logoDataUrl;
+          document.querySelector('.app-kopf').appendChild(img);
+        }
+        fuelleDachverbaende();
+        renderDokumente();
+
+        if (Array.isArray(config.sepaMandatstext) && config.sepaMandatstext.length) {
+          $('sepaMandatstext').innerHTML = config.sepaMandatstext
+            .map(t => '<p>' + escapeHtml(t) + '</p>').join('');
+        }
+
+        if (!config.ueberweisung) {
+          $('druckGlaeubiger').textContent = ' · Gläubiger-Identifikationsnummer ' + (config.glaeubigerId || '');
+          $('ersteTitel').textContent = 'Erste Abbuchung';
+          $('folgendeTitel').textContent = 'Folgende Abbuchungen';
+        }
+        sepaAnzeigen();
+
+        if (config.flugvoraussetzungenHinweis) {
+          $('flugvoraussetzungenText').innerHTML = escapeHtml(config.flugvoraussetzungenHinweis) + ' <span class="pflicht">*</span>';
+        }
+
+        const knUrl = config.kenntnisnachweisLink || 'https://kenntnisnachweisonline.dmfv.aero/';
+        $('kenntnisLinkBereich').innerHTML = '<a href="' + attr(knUrl) + '" target="_blank" rel="noopener noreferrer">Kenntnisnachweis online erwerben</a>';
+
+        const dmfvUrl = config.dmfvLink || 'https://www.dmfv.aero/der-verband/mitglied-werden/';
+        $('dmfvInfoLink').innerHTML = 'Der Link dient nur zur Information, damit du entscheiden kannst, welcher Schutz für dich passend ist.<br><br><a href="' + attr(dmfvUrl) + '" target="_blank" rel="noopener noreferrer">DMFV – Informationen zu Mitgliedschaft und Versicherung</a>';
+
+        aktualisierePersonenlogik();
+        aktualisiereDachverband();
+        wendeModusAn();
+        // Formular war beim Laden verborgen: Unterschriftsfelder neu vermessen.
+        setTimeout(() => [mitgliedSignaturPad, vertreterSignaturPad, sepaSignaturPad].forEach(p => p.resize()), 50);
+      }, err => {
+        show('ladeHinweis', false);
+        form.classList.add('hidden');
+        $('startFehler').className = 'pruefmeldung fehler';
+        $('startFehler').innerHTML = escapeHtml(fehlerText(err));
+      });
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function attr(s) { return escapeHtml(s); }
+
+  function SignaturePad(canvasId, boxId, clearButtonId) {
+    const canvas = $(canvasId);
+    const box = $(boxId);
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let hasInk = false;
+
+    const resize = () => {
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const rect = canvas.getBoundingClientRect();
+      const snapshot = hasInk ? canvas.toDataURL('image/png') : '';
+      canvas.width = Math.max(1, Math.round(rect.width * ratio));
+      canvas.height = Math.max(1, Math.round(rect.height * ratio));
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#1f2933';
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      }
+    };
+
+    const pos = e => {
+      const rect = canvas.getBoundingClientRect();
+      const p = e.touches ? e.touches[0] : e;
+      return { x: p.clientX - rect.left, y: p.clientY - rect.top };
+    };
+
+    const start = e => {
+      e.preventDefault();
+      drawing = true;
+      const p = pos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    };
+
+    const move = e => {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = pos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      hasInk = true;
+      box.classList.remove('fehler');
+    };
+
+    const end = e => {
+      if (drawing && e) e.preventDefault();
+      drawing = false;
+    };
+
+    canvas.addEventListener('pointerdown', start);
+    canvas.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+    canvas.addEventListener('touchstart', start, { passive: false });
+    canvas.addEventListener('touchmove', move, { passive: false });
+    canvas.addEventListener('touchend', end, { passive: false });
+
+    $(clearButtonId).addEventListener('click', () => {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      hasInk = false;
+      box.classList.remove('fehler');
+    });
+
+    resize();
+    window.addEventListener('resize', () => setTimeout(resize, 80));
+
+    return {
+      leer: () => !hasInk,
+      alsBild: () => hasInk ? canvas.toDataURL('image/png') : '',
+      markiereFehler: () => box.classList.add('fehler'),
+      resize: resize
+    };
+  }
+
+  const mitgliedSignaturPad = SignaturePad('mitgliedUnterschrift', 'mitgliedUnterschriftBox', 'mitgliedUnterschriftLoeschen');
+  const vertreterSignaturPad = SignaturePad('vertreterUnterschrift', 'vertreterUnterschriftBox', 'vertreterUnterschriftLoeschen');
+  const sepaSignaturPad = SignaturePad('sepaUnterschrift', 'sepaUnterschriftBox', 'sepaUnterschriftLoeschen');
+
+  // ---------- Drucken ----------
+  // Bereitet die Druckansicht vor: Datum, Dateinamen, leere Auswahlfelder und
+  // die digitalen Unterschriften als Bild (Canvas druckt nicht in jedem Browser).
+  let eingangNrFuerDruck = '';
+
+  function bereiteDruckVor() {
+    $('druckDatum').textContent = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    $('druckStatus').textContent = eingangNrFuerDruck
+      ? 'Online abgesendet · Eingangsnummer ' + eingangNrFuerDruck
+      : 'Noch nicht online abgesendet';
+
+    document.querySelectorAll('.druck-datei').forEach(el => {
+      const feld = $(el.dataset.datei);
+      const datei = feld && feld.files && feld.files[0];
+      el.textContent = datei ? 'Datei: ' + datei.name : '';
+    });
+
+    form.querySelectorAll('select').forEach(sel => {
+      sel.classList.toggle('druck-leerwert', !sel.value);
+    });
+
+    const pads = {
+      mitgliedUnterschrift: mitgliedSignaturPad,
+      vertreterUnterschrift: vertreterSignaturPad,
+      sepaUnterschrift: sepaSignaturPad
+    };
+    document.querySelectorAll('.druck-unterschrift').forEach(block => {
+      const pad = pads[block.dataset.pad];
+      const bild = pad ? pad.alsBild() : '';
+      const img = block.querySelector('.druck-signatur-bild');
+      const hinweis = block.querySelector('.druck-signatur-hinweis');
+      if (bild) img.src = bild; else img.removeAttribute('src');
+      img.classList.toggle('hidden', !bild);
+      hinweis.classList.toggle('hidden', !bild);
+    });
+  }
+
+  function druckeAntrag() {
+    bereiteDruckVor();
+    // Kurz warten, damit die Unterschriftsbilder geladen sind.
+    setTimeout(() => window.print(), 150);
+  }
+
+  window.addEventListener('beforeprint', bereiteDruckVor);
+  $('druckenButton').addEventListener('click', druckeAntrag);
+  pruefmeldung.addEventListener('click', e => {
+    if (e.target && e.target.closest('[data-aktion="drucken"]')) druckeAntrag();
+  });
+
+  function ibanBereinigen(v) { return String(v || '').replace(/\s+/g, '').toUpperCase(); }
+
+  function ibanGueltig(iban) {
+    iban = ibanBereinigen(iban);
+    if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)) return false;
+    const rearranged = iban.slice(4) + iban.slice(0, 4);
+    let numeric = '';
+    for (const ch of rearranged) numeric += /\d/.test(ch) ? ch : String(ch.charCodeAt(0) - 55);
+    let rem = 0;
+    for (let i = 0; i < numeric.length; i++) rem = (rem * 10 + Number(numeric[i])) % 97;
+    return rem === 1;
+  }
+
+  $('iban').addEventListener('input', function () {
+    this.value = this.value.toUpperCase();
+    const s = $('ibanStatus');
+    if (!this.value.trim()) { s.textContent = ''; s.className = 'iban-status'; return; }
+    if (ibanGueltig(this.value)) { s.textContent = 'IBAN formal gültig.'; s.className = 'iban-status ok'; }
+    else { s.textContent = 'Bitte IBAN prüfen.'; s.className = 'iban-status fehler'; }
+  });
+
+  async function fileZuPayload(file) {
+    if (!file) return null;
+    const maxOriginal = 15 * 1024 * 1024;
+    if (file.size > maxOriginal) throw new Error('Die Datei „' + file.name + '“ ist zu groß (max. 15 MB). Bitte eine kleinere Datei verwenden.');
+
+    if (file.type && file.type.startsWith('image/') && file.type !== 'image/gif') {
+      return bildKomprimieren(file);
+    }
+
+    const dataUrl = await fileAlsDataUrl(file);
+    return {
+      name: file.name,
+      mimeType: file.type || 'application/octet-stream',
+      data: dataUrl.split(',')[1]
+    };
+  }
+
+  function fileAlsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => reject(new Error('Datei konnte nicht gelesen werden: ' + file.name));
+      r.readAsDataURL(file);
+    });
+  }
+
+  async function bildKomprimieren(file) {
+    const dataUrl = await fileAlsDataUrl(file);
+    const img = await new Promise((resolve, reject) => {
+      const i = new Image();
+      i.onload = () => resolve(i);
+      i.onerror = () => reject(new Error('Bild konnte nicht verarbeitet werden: ' + file.name));
+      i.src = dataUrl;
+    });
+
+    const maxKante = 1800;
+    let w = img.naturalWidth || img.width;
+    let h = img.naturalHeight || img.height;
+    if (w > maxKante || h > maxKante) {
+      const f = Math.min(maxKante / w, maxKante / h);
+      w = Math.round(w * f);
+      h = Math.round(h * f);
+    }
+
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const cx = c.getContext('2d');
+    cx.fillStyle = '#ffffff';
+    cx.fillRect(0, 0, w, h);
+    cx.drawImage(img, 0, 0, w, h);
+    const out = c.toDataURL('image/jpeg', 0.84);
+
+    return {
+      name: file.name.replace(/\.[^.]+$/, '') + '.jpg',
+      mimeType: 'image/jpeg',
+      data: out.split(',')[1]
+    };
+  }
+
+  /* Name eines Feldes für die Fehlerliste, z. B. „Telefon“ oder „E-ID (Nummer)“. */
+  function feldName(el) {
+    const label = document.querySelector('label[for="' + el.id + '"]') || el.closest('label');
+    const text = (label ? label.textContent : '').replace(/\*/g, '').replace(/\s+/g, ' ').trim() || 'Angabe';
+    const kurz = text.length > 80 ? text.slice(0, 77).replace(/\s+\S*$/, '') + ' …' : text;
+    return el.type === 'checkbox' ? 'Bestätigung: ' + kurz : kurz;
+  }
+
+  /* Prüft alles auf einmal und zeigt am Absende-Knopf, was noch fehlt (anklickbar). */
+  function validiereSichtbareFelder() {
+    form.querySelectorAll('.feld-fehlt').forEach(el => el.classList.remove('feld-fehlt'));
+    const offen = [];
+    const melde = (text, ziel) => offen.push({ text: text, ziel: ziel });
+    const mitSepa = sepaAnzeigen();
+
+    form.querySelectorAll('input,select,textarea').forEach(el => {
+      if (el.disabled || el.closest('.hidden')) return;
+      const leer = el.type === 'checkbox' ? !el.checked : !el.value;
+      if (el.required && leer) {
+        melde(feldName(el), el);
+      } else if (!el.checkValidity() || (el.id === 'iban' && mitSepa && !ibanGueltig(el.value))) {
+        melde(el.id === 'knGueltigBis' ? 'Kenntnisnachweis: „Gültig bis“ muss in der Zukunft liegen'
+          : feldName(el) + ' (bitte prüfen, die Angabe stimmt so nicht)', el);
+      } else return;
+      el.classList.add('feld-fehlt');
+    });
+
+    if (config.modus === 'papier') {
+      if (!$('papierScan').files[0] && !offen.some(o => o.ziel === $('papierScan'))) melde('Scan des unterschriebenen Papierantrags', $('papierScan'));
+    } else {
+      [[istMinderjaehrig(), vertreterSignaturPad, 'vertreterUnterschriftBox', 'Unterschrift gesetzliche Vertretung'],
+       [mitSepa, sepaSignaturPad, 'sepaUnterschriftBox', 'Unterschrift SEPA-Lastschriftmandat'],
+       [true, mitgliedSignaturPad, 'mitgliedUnterschriftBox', 'Unterschrift Mitglied / Antragsteller']
+      ].forEach(u => {
+        if (!u[0] || !u[1].leer()) return;
+        u[1].markiereFehler();
+        melde(u[3], $(u[2]));
+      });
+    }
+    if (!offen.length) return true;
+
+    setMeldung('<strong>Es fehlt noch etwas. Klick auf einen Punkt, um dorthin zu springen:</strong><ul class="fehlt-liste">' +
+      offen.map((o, i) => '<li><button type="button" data-fehlt="' + i + '">' + escapeHtml(o.text) + '</button></li>').join('') + '</ul>', 'fehler');
+    pruefmeldung.querySelectorAll('[data-fehlt]').forEach(knopf => knopf.addEventListener('click', () => {
+      const ziel = offen[Number(knopf.dataset.fehlt)].ziel;
+      ziel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (ziel.matches('input,select,textarea')) ziel.focus({ preventScroll: true });
+    }));
+    pruefmeldung.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return false;
+  }
+
+  function dokumentBestaetigungen() {
+    return Array.from(document.querySelectorAll('.dokument-check-input')).map(cb => ({
+      dokumentId: cb.dataset.dokumentId || '',
+      bestaetigt: cb.checked
+    }));
+  }
+
+  async function baueDaten() {
+    const vorhanden = $('dachverbandVorhanden').value;
+    const entscheidung = $('versicherungUeberVerein').value || 'Nein';
+    const dachverband = vorhanden === 'Nein'
+      ? (entscheidung === 'Ja' ? 'DMFV' : '')
+      : $('dachverband').value;
+    const versicherungUeberVerein =
+      ((vorhanden === 'Nein') || (vorhanden === 'Ja' && dachverband === 'DMFV'))
+        ? entscheidung
+        : 'Nein';
+
+    const papier = config.modus === 'papier';
+    const dateien = await Promise.all([
+      fileZuPayload($('knNachweis').files[0]),
+      fileZuPayload($('dachverbandNachweis').files[0]),
+      fileZuPayload($('schuelerAzubiNachweis').files[0]),
+      papier ? fileZuPayload($('papierScan').files[0]) : Promise.resolve(null)
+    ]);
+
+    return {
+      clientToken: clientToken,
+      linkToken: LINK_TOKEN,
+      papierToken: PAPIER_TOKEN,
+      papierScan: dateien[3],
+      vorname: $('vorname').value.trim(),
+      nachname: $('nachname').value.trim(),
+      geburtsdatum: $('geburtsdatum').value,
+      beitragskategorie: $('beitragskategorie').value,
+      mitgliedAb: config.modus === 'abgleich' ? '' : $('mitgliedAb').value,
+      minderjaehrig: istMinderjaehrig(),
+      strasse: $('strasse').value.trim(),
+      hausnummer: $('hausnummer').value.trim(),
+      plz: $('plz').value.trim(),
+      ort: $('ort').value.trim(),
+      land: 'Deutschland',
+      email: $('email').value.trim(),
+      telefon: $('telefon').value.trim(),
+      vertreterName: $('vertreterName').value.trim(),
+      vertreterEmail: $('vertreterEmail').value.trim(),
+      vertreterTelefon: $('vertreterTelefon').value.trim(),
+      euRegistrierung: $('euRegistrierung').value,
+      eID: $('eID').value.trim(),
+      kenntnisnachweis: $('kenntnisnachweis').value,
+      knGueltigBis: $('knGueltigBis').value,
+      knNachweis: dateien[0],
+      dachverbandVorhanden: vorhanden,
+      dachverband: dachverband,
+      versicherungUeberVerein: versicherungUeberVerein,
+      dmfvTarif: $('dmfvTarif').value,
+      mitgliedsnummerVerband: $('mitgliedsnummerVerband').value.trim(),
+      dachverbandGueltigBis: dachverbandBis(),
+      dachverbandNachweis: dateien[1],
+      dmfvAeroVersichert: dachverband === 'DMFV' ? 'Ja' : '',
+      dmfvJugendNachweisVorhanden: !!dateien[2],
+      schuelerAzubiNachweis: dateien[2],
+      flugvoraussetzungenBestaetigt: $('flugvoraussetzungenBestaetigt').checked,
+      dokumentBestaetigungen: dokumentBestaetigungen(),
+      kontoinhaber: $('kontoinhaber').value.trim(),
+      iban: ibanBereinigen($('iban').value),
+      bic: $('bic').value.trim().toUpperCase(),
+      bankname: $('bankname').value.trim(),
+      unterschriftMitglied: papier ? '' : mitgliedSignaturPad.alsBild(),
+      unterschriftVertreter: !papier && istMinderjaehrig() ? vertreterSignaturPad.alsBild() : '',
+      unterschriftSepa: papier || !sepaAnzeigen() ? '' : sepaSignaturPad.alsBild(),
+      bankGeaendert: config.modus === 'abgleich' && $('bankGeaendert').checked
+    };
+  }
+
+  function speichere(daten) {
+    setLoading(true, 'Antrag wird gespeichert …', 'Bitte dieses Fenster nicht schließen. Je nach Anzahl und Größe der Nachweise kann das einige Sekunden dauern.');
+    server('formularAbsenden', [daten], ergebnis => {
+        setLoading(false);
+        sendenButton.disabled = true;
+        sendenButton.textContent = 'Antrag gespeichert';
+        let kosten = '';
+        if (ergebnis && config.modus === 'neu' && ergebnis.kostenGenau) {
+          kosten = '<br><br>' + $('ersteTitel').textContent + ': <strong>' + euro(ergebnis.ersteAbbuchung) + '</strong><br>' + $('folgendeTitel').textContent + ': <strong>' + euro(ergebnis.folgendeAbbuchung) + '</strong>';
+        }
+        const titel = config.modus === 'abgleich'
+          ? 'Vielen Dank, deine Angaben sind eingegangen.'
+          : (config.modus === 'papier' ? 'Papierantrag erfasst.' : 'Vielen Dank, dein Antrag ist eingegangen.');
+        const mail = config.modus === 'papier' ? '' : '<br>Du bekommst gleich eine Bestätigung per E-Mail.';
+        eingangNrFuerDruck = (ergebnis && ergebnis.eingangNr) || '';
+        const druck = config.modus === 'papier' ? '' :
+          '<br><br>Du möchtest eine Kopie für deine Unterlagen?<br>' +
+          '<button type="button" class="button-zweit" data-aktion="drucken" style="margin-top:8px;">Antrag drucken</button>';
+        setMeldung(
+          '<strong>' + titel + '</strong><br>Eingangsnummer: ' + escapeHtml(eingangNrFuerDruck) + mail + kosten + druck,
+          'ok'
+        );
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      }, err => {
+        setLoading(false);
+        sendenButton.disabled = false;
+        setMeldung('Der Antrag konnte nicht gespeichert werden:<br>' + escapeHtml(fehlerText(err)), 'fehler');
+      });
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    setMeldung('', '');
+    if (!validiereSichtbareFelder()) return;
+
+    try {
+      setLoading(true, 'Dateien werden vorbereitet …', 'Bilder werden für einen schnelleren Upload optimiert.');
+      const daten = await baueDaten();
+      setLoading(false);
+
+      speichere(daten);
+    } catch (err) {
+      setLoading(false);
+      setMeldung(escapeHtml(fehlerText(err)), 'fehler');
+    }
+  });
+
+  // Rote Markierung verschwindet, sobald das Feld bearbeitet wird.
+  ['input', 'change'].forEach(art => form.addEventListener(art, e => e.target.classList.remove('feld-fehlt')));
+  $('geburtsdatum').addEventListener('change', aktualisierePersonenlogik);
+  $('beitragskategorie').addEventListener('change', aktualisierePersonenlogik);
+  $('euRegistrierung').addEventListener('change', aktualisiereEu);
+  $('kenntnisnachweis').addEventListener('change', aktualisiereKn);
+  $('dachverbandVorhanden').addEventListener('change', aktualisiereDachverband);
+  $('dachverband').addEventListener('change', aktualisiereDmfv);
+  $('versicherungUeberVerein').addEventListener('change', aktualisiereDmfv);
+  $('dmfvTarif').addEventListener('change', aktualisiereKosten);
+  $('mitgliedAb').addEventListener('change', aktualisierePersonenlogik);
+  $('bankGeaendert').addEventListener('change', sepaAnzeigen);
+  ['knGueltigBis', 'mitgliedsnummerVerband'].forEach(id => $(id).addEventListener('input', pruefeNachweisPflicht));
+  $('knGueltigBis').min = heuteIso();
+  $('eidHinweis').innerHTML = EID_HINWEIS;
+  $('eidBeantragenHinweis').innerHTML = EID_BEANTRAGEN;
+  $('schuelerAzubiNachweis').addEventListener('change', aktualisiereKosten);
+
+
+
+
+  function setzeWert(id, wert) {
+    if ($(id) && wert !== undefined && wert !== null) $(id).value = wert;
+  }
+
+  // Auf der GitHub-Seite: Liegt das Dokument im Ordner „dokumente“, wird es
+  // von dort verlinkt statt aus Google Drive (Drive scheitert am Handy oft an
+  // „Sie benötigen Zugriff“). Zuerst die lesbare HTML-Seite, sonst das PDF.
+  function dokumentDatei(name) {
+    return String(name || '').toLowerCase()
+      .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+
+  function nimmGithubDokument(name, a) {
+    if (!window.VEREIN_API || !window.fetch) return;
+    const basis = 'dokumente/' + dokumentDatei(name);
+    const gibt = datei => fetch(datei, { method: 'HEAD', cache: 'no-store' }).then(r => r.ok ? datei : '');
+    gibt(basis + '.html')
+      .then(d => d || gibt(basis + '.pdf'))
+      .then(d => { if (d) a.href = d; })
+      .catch(() => {});
+  }
+
+  function wendeModusAn() {
+    if (config.papierformularUrl && config.modus === 'neu') {
+      $('papierLink').href = config.papierformularUrl;
+      nimmGithubDokument('Papierformular', $('papierLink'));
+      show('papierHinweis', true);
+    }
+    if (config.kuendigungBis) {
+      $('kuendigungHinweis').textContent = 'Gut zu wissen: Wer zum Jahresende austreten möchte, muss bis zum ' +
+        config.kuendigungBis + ' kündigen, damit wir eine DMFV-Mitgliedschaft rechtzeitig kündigen können.';
+    }
+
+    initMitgliedAb(config.modus === 'papier');
+
+    if (config.modus === 'nachreichen') {
+      form.classList.add('hidden');
+      const logo = document.querySelector('.vereinslogo');
+      const kopf = document.querySelector('#nachreichBereich .app-kopf');
+      if (logo && kopf && !kopf.querySelector('.vereinslogo')) kopf.appendChild(logo.cloneNode(true));
+      baueNachreichen();
+      show('nachreichBereich', true);
+      return;
+    }
+
+    if (config.modus === 'papier') {
+      $('seitenTitel').textContent = 'Papierantrag erfassen';
+      $('seitenText').textContent = 'Daten vom unterschriebenen Papierantrag übertragen und den Scan hochladen.';
+      ['mitgliedUnterschriftBereich', 'sepaUnterschriftBereich', 'vertreterUnterschriftBereich'].forEach(id => show(id, false));
+      show('papierScanBereich', true);
+      setRequired('papierScan', true);
+      sendenButton.textContent = 'Papierantrag speichern';
+      show('druckenButton', false);
+      show('druckHinweis', false);
+      return;
+    }
+
+    if (config.modus === 'abgleich') {
+      const p = config.prefill || {};
+      $('seitenTitel').textContent = 'Mitgliedsdaten prüfen';
+      show('kuendigungHinweis', false);
+      // Bestandsmitglieder haben Satzung und Flugplatzordnung schon bestätigt.
+      show('dokumentBereich', false);
+      show('beginnBereich', false);
+      setRequired('mitgliedAb', false);
+      $('seitenText').textContent = 'Hallo ' + (config.name || '') + ', bitte prüfe deine Angaben, ergänze, was fehlt, und unterschreibe am Ende. Nachweise, die uns schon gültig vorliegen, musst du nicht neu hochladen.';
+      $('ibanBisher').textContent = config.ibanGekuerzt
+        ? 'Bisher hinterlegt: ' + config.ibanGekuerzt + '. Das bestehende SEPA-Mandat gilt weiter.'
+        : 'Das bestehende SEPA-Mandat gilt weiter.';
+      sendenButton.textContent = 'Angaben absenden';
+
+      ['vorname','nachname','geburtsdatum','beitragskategorie','strasse','hausnummer','plz','ort','email','telefon',
+       'vertreterName','vertreterEmail','vertreterTelefon','kontoinhaber','bankname'].forEach(id => setzeWert(id, p[id]));
+      aktualisierePersonenlogik();
+
+      if (p.eID) { $('euRegistrierung').value = 'Ja'; aktualisiereEu(); setzeWert('eID', p.eID); }
+      if (p.knGueltigBis) { $('kenntnisnachweis').value = 'Ja'; aktualisiereKn(); setzeWert('knGueltigBis', p.knGueltigBis); }
+      // Liegt schon alles vor: nur anzeigen statt abfragen.
+      zeigeBekannt('eidBekannt', 'euAbfrage', !!p.eID, '✓ Deine E-ID ist bei uns hinterlegt: ' + p.eID + '.');
+      const kn = (config.nachweise && config.nachweise.kn) || {};
+      zeigeBekannt('knBekannt', 'knAbfrage', !!kn.ok, '✓ Dein Kenntnisnachweis liegt uns vor, gültig bis ' + deDatum(kn.bis) + '.');
+
+      if (ueberVereinVersichert()) {
+        // Nichts abfragen: Tarif und Nummer stehen im Blatt und bleiben unverändert.
+        $('ueberVereinHinweis').innerHTML = '<strong>Du bist über unseren Verein beim ' + escapeHtml(p.dachverband || 'DMFV') + ' versichert.</strong>' +
+          '<div style="margin-top:6px;">' + (p.dmfvTarif ? 'Dein Tarif: ' + escapeHtml(p.dmfvTarif) + '. ' : '') +
+          'Hier musst du nichts angeben.</div>' +
+          (p.dmfvFamilie ? '<div style="margin-top:6px;">✓ Du gehörst zu einer DMFV-Familienmitgliedschaft.</div>' : '');
+        show('ueberVereinHinweis', true);
+        show('dachverbandFrageBereich', false);
+      } else if (p.dachverband || p.mitgliedsnummerVerband) {
+        $('dachverbandVorhanden').value = 'Ja';
+        aktualisiereDachverband();
+        setzeWert('dachverband', p.dachverband);
+        aktualisiereDmfv();
+        setzeWert('mitgliedsnummerVerband', p.mitgliedsnummerVerband);
+        // Verband und Nummer hinterlegt: nur anzeigen.
+        zeigeBekannt('verbandBekannt', 'verbandAbfrage', !!$('dachverband').value && verbandsnummerBekannt(),
+          '✓ Dein Dachverband ist bei uns hinterlegt: ' + p.dachverband + ', Mitgliedsnummer ' + p.mitgliedsnummerVerband + '.');
+      }
+      show('kostenBereich', false);
+      pruefeNachweisPflicht();
+      sepaAnzeigen();
+    }
+  }
+
+  function baueNachreichen() {
+    $('nachreichText').textContent = 'Hallo ' + (config.name || '') + ', bitte reiche die folgenden Angaben und Unterlagen nach. Du kannst auch nur einen Teil schicken.';
+    const ziel = $('nachreichListe');
+    ziel.innerHTML = '';
+    (config.nachreichArten || []).forEach((a, i) => {
+      const box = document.createElement('div');
+      box.className = 'info';
+      box.style.marginBottom = '14px';
+      box.innerHTML =
+        '<h2 style="margin-top:0">' + escapeHtml(a.titel) + '</h2>' +
+        (a.ohneDatei ? '' : '<div class="feld"><label>Datei</label><input type="file" id="nr_datei_' + i + '" accept="image/*,.pdf,application/pdf"></div>') +
+        (a.datum ? '<div class="feld"><label>Gültig bis</label><input type="date" min="' + heuteIso() + '" id="nr_datum_' + i + '"></div>' : '') +
+        (a.nummer ? '<div class="feld"><label>' + (a.ohneDatei ? 'E-ID (Nummer)' : 'Mitgliedsnummer') + '</label><input type="text" id="nr_nummer_' + i + '">' +
+          (a.ohneDatei ? '<div class="hinweis">' + EID_HINWEIS + '<br>' + EID_BEANTRAGEN + '</div>' : '') + '</div>' : '');
+      ziel.appendChild(box);
+    });
+  }
+
+  $('nachreichSenden').addEventListener('click', async () => {
+    const meldung = $('nachreichMeldung');
+    const knopf = $('nachreichSenden');
+    meldung.className = 'pruefmeldung';
+    meldung.innerHTML = '';
+    try {
+      knopf.disabled = true;
+      setLoading(true, 'Unterlagen werden gesendet …', 'Bitte dieses Fenster nicht schließen.');
+      const uploads = [];
+      for (let i = 0; i < (config.nachreichArten || []).length; i++) {
+        const a = config.nachreichArten[i];
+        const nummer = $('nr_nummer_' + i) ? $('nr_nummer_' + i).value.trim() : '';
+        const f = a.ohneDatei ? null : $('nr_datei_' + i).files[0];
+        if (a.ohneDatei ? !nummer : !f) continue;
+        const datum = a.jahr ? jahresende() : ($('nr_datum_' + i) ? $('nr_datum_' + i).value : '');
+        if (a.datum && !datum) throw new Error('Bitte bei „' + a.titel + '“ angeben, bis wann der Nachweis gültig ist.');
+        if (a.datum && datum < heuteIso()) throw new Error('Bei „' + a.titel + '“ muss „Gültig bis“ in der Zukunft liegen.');
+        uploads.push({
+          art: a.art,
+          datei: f ? await fileZuPayload(f) : null,
+          gueltigBis: datum,
+          nummer: nummer
+        });
+      }
+      if (!uploads.length) throw new Error('Bitte mindestens eine Angabe ergänzen oder eine Datei auswählen.');
+      server('formularAbsenden', [{ clientToken: clientToken, linkToken: LINK_TOKEN, uploads: uploads }], res => {
+          setLoading(false);
+          knopf.textContent = 'Gesendet';
+          meldung.className = 'pruefmeldung ok';
+          meldung.innerHTML = '<strong>Vielen Dank, deine Unterlagen sind eingegangen.</strong><br>Eingangsnummer: ' + escapeHtml(res.eingangNr || '');
+        }, err => {
+          setLoading(false);
+          knopf.disabled = false;
+          meldung.className = 'pruefmeldung fehler';
+          meldung.innerHTML = escapeHtml(fehlerText(err));
+        });
+    } catch (err) {
+      setLoading(false);
+      knopf.disabled = false;
+      meldung.className = 'pruefmeldung fehler';
+      meldung.innerHTML = escapeHtml(fehlerText(err));
+    }
+  });
+
+  ladeKonfiguration();
+})();
+</script>
+</body>
+</html>
