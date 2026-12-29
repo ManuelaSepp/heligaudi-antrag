@@ -226,6 +226,9 @@
     .dtext.einladung .to-titel { text-decoration: underline; }
     .dtext .liste-mitte { text-align: center; }
     .dtext .liste-mitte ol { display: inline-block; text-align: left; margin: 2mm 0; padding-left: 6mm; line-height: 1.45; }
+    .dtext .liste-mitte ul { margin: 0; padding-left: 6mm; list-style: disc; }
+    /* Überschrift nicht allein unten auf der Seite stehen lassen */
+    .dtext .to-titel, .dtext .to-titel + .zl { break-after: avoid; page-break-after: avoid; }
     .dtext .unterschriften { display: flex; gap: 20mm; margin-top: 14mm; break-inside: avoid; }
     .dtext .unterschriften div { flex: 1; border-top: 1px solid #000; padding-top: 1.5mm; }
     .dtext table.abst { border-collapse: collapse; margin: 3mm 0; min-width: 60%; break-inside: avoid; }
@@ -1492,6 +1495,7 @@
     const extra = () => {
       const o = {};
       if ($('vAnrede').value.trim()) o.Anrede = $('vAnrede').value.trim();
+      if (jhvModus) o.Jahr = String(opts.jhv.jahr);  // Jahr der Versammlung, nicht das heutige
       document.querySelectorAll('[data-extra]').forEach(el => { o[el.dataset.extra] = el.value; });
       return o;
     };
@@ -1543,7 +1547,7 @@
         (ohne ? '' : '<div class="absender">' + esc(r.absender) + '</div>' +
         '<div class="anschrift">' + b.anschrift.map(esc).join('<br>') + '</div>') +
         (mitte && ohne ? '' : '<div class="datum">' + esc(r.ort ? r.ort + ', ' : '') + esc(r.heute) + '</div>') + '</div>' +
-        (mitte ? (b.betreff ? '<div class="titel-mitte">' + esc(ohne ? b.betreff.replace(/ am .*$/, '') : b.betreff) + '</div>' : '') + druckText(b.text, 'einladung')
+        (mitte ? (b.betreff ? '<div class="titel-mitte">' + esc(b.betreff) + '</div>' : '') + druckText(b.text, 'einladung')
           : (b.betreff ? '<div class="betreff">' + esc(b.betreff) + '</div>' : '') + '<div class="text">' + esc(b.text) + '</div>') + '</div>').join('');
       const fertig = () => { $('druck').innerHTML = ''; window.removeEventListener('afterprint', fertig); };
       window.addEventListener('afterprint', fertig);
@@ -1666,20 +1670,29 @@
       return zeilen.join('\n');
     }).join('\n\n');
   }
+  const UNTERPUNKT = /^\s*[•·▪*–-]\s+\S/;  // Zeile unter einem TOP, ohne eigene Nummer
   function protokollAbschnitte(to, w) {
-    const tops = String(to || '').split('\n').map(z => z.trim()).filter(Boolean);
-    const teile = tops.map(t => {
-      const text = [];
+    // Unterpunkte (•) gehören zum TOP darüber.
+    const tops = [], unter = [];
+    String(to || '').split('\n').map(z => z.trim()).filter(Boolean).forEach(z => {
+      if (UNTERPUNKT.test(z) && tops.length) unter[tops.length - 1].push('   ' + z);
+      else { tops.push(z); unter.push([]); }
+    });
+    const istEnde = t => /^\d*\.?\s*(ende|veranstaltungsende)\b/i.test(t);
+    const eigenerTop = tops.some(t => /beschlussfähig/i.test(t));
+    const teile = tops.map((t, i) => {
+      const text = unter[i].slice();
       if (/begrüßung/i.test(t)) text.push('Beginn der Versammlung: ' + w['Uhrzeit'] + ' Uhr', 'Der erste Vorstand ' + (w.__leitung || '________') + ' begrüßt alle Anwesenden.');
-      if (/beschlussfähig/i.test(t)) text.push('Es waren insgesamt ' + w['Anwesend'] + ' Mitglieder anwesend, wovon ' + w['Stimmberechtigt anwesend'] + ' stimmberechtigt sind.',
+      if (/beschlussfähig/i.test(t) || (!eigenerTop && /begrüßung/i.test(t))) text.push('Es waren insgesamt ' + w['Anwesend'] + ' Mitglieder anwesend, wovon ' + w['Stimmberechtigt anwesend'] + ' stimmberechtigt sind.',
         'Somit sind wir ' + w['Beschlussfähigkeit'] + '.');
       if (/entlastung/i.test(t)) text.push((/kassier/i.test(t) ? 'Der Kassier' : 'Die Vorstandschaft') + ' wurde mit ___ Ja-Stimmen, ___ Nein-Stimmen und ___ Enthaltungen entlastet.');
-      if (/wahl/i.test(t)) text.push(w.__wahlText || 'Zur Wahl stand: ________\n\n| Neuwahl ________ | ja | nein | enthalten\n| ________ | | |');
-      if (/^\d*\.?\s*ende/i.test(t)) text.push('Die Jahreshauptversammlung endete um ______ Uhr.');
+      if (/wahlleiter/i.test(t)) text.push('Zum Wahlleiter wurde ________ bestimmt.');
+      else if (/wahl/i.test(t)) text.push(w.__wahlText || 'Zur Wahl stand: ________\n\n| Neuwahl ________ | ja | nein | enthalten\n| ________ | | |');
+      if (istEnde(t)) text.push('Die Jahreshauptversammlung endete um ______ Uhr.');
       if (!text.length) text.push('');
       return t + '\n' + text.join('\n');
     });
-    if (!tops.some(t => /ende/i.test(t))) teile.push('Die Jahreshauptversammlung endete um ______ Uhr.');
+    if (!tops.some(istEnde)) teile.push('Die Jahreshauptversammlung endete um ______ Uhr.');
     return teile.join('\n\n');
   }
   /* Text für den Druck: „Tagesordnung:“ als Überschrift, Zeilen mit | als Tabelle.
@@ -1708,8 +1721,14 @@
       if (/^\s*\d+\.\s+\S/.test(z)) {
         if (art === 'einladung') {
           const liste = [];
-          while (i < zeilen.length && /^\s*\d+\.\s+\S/.test(zeilen[i])) { liste.push(zeilen[i].trim()); i++; }
-          html += '<div class="liste-mitte"><ol>' + liste.map(l => '<li>' + esc(l.replace(/^\d+\.\s+/, '')) + '</li>').join('') + '</ol></div>';
+          while (i < zeilen.length && (/^\s*\d+\.\s+\S/.test(zeilen[i]) || UNTERPUNKT.test(zeilen[i]))) {
+            const l = zeilen[i].trim();
+            if (UNTERPUNKT.test(l)) liste[liste.length - 1].unter.push(l.replace(/^\S\s+/, ''));
+            else liste.push({ nr: parseInt(l, 10), text: l.replace(/^\d+\.\s+/, ''), unter: [] });
+            i++;
+          }
+          html += '<div class="liste-mitte"><ol>' + liste.map(l => '<li value="' + l.nr + '">' + esc(l.text) +
+            (l.unter.length ? '<ul>' + l.unter.map(u => '<li>' + esc(u) + '</li>').join('') + '</ul>' : '') + '</li>').join('') + '</ol></div>';
           continue;
         }
         html += '<div class="top">' + esc(z.trim()) + '</div>';
@@ -1725,7 +1744,7 @@
     return '<div class="dtext ' + art + '">' + html + '</div>';
   }
   function tagesordnungMitPlatz(to) {
-    return String(to || '').split('\n').filter(z => z.trim()).map(z =>
+    return String(to || '').trim().split(/\n(?!\s*(?:[•·▪*–-]\s|\n|$))/).filter(z => z.trim()).map(z =>
       z.trim() + '\n   Bericht / Beschluss: \n   Abstimmung: Ja ____  Nein ____  Enthaltung ____\n').join('\n');
   }
   async function drucken(html) {
@@ -1785,9 +1804,9 @@
     const fristen = '<div id="jFristen" style="grid-column:1/-1"></div>';
     const termin = '<div class="k s1"><h3>Termin &amp; Fristen</h3><div class="in">' +
       '<div style="grid-column:span 3"><label>Datum</label><input type="date" data-j="datum" value="' + esc(j.datum) + '"></div>' +
-      '<div style="grid-column:span 3"><label>Uhrzeit</label><input data-j="uhrzeit" placeholder="19:00" value="' + esc(j.uhrzeit) + '"></div>' +
-      '<div style="grid-column:span 6"><label>Ort („Die Versammlung findet … statt.“)</label><input data-j="ort" placeholder="z. B. auf dem Modellflugplatz" value="' + esc(j.ort) + '"></div>' +
-      '<div style="grid-column:span 6"><label>Vorher (optional)</label><input data-j="vorprogramm" placeholder="z. B. Vorher gibt es ab 9:30 Uhr Weißwürste und Würstl." value="' + esc(j.vorprogramm) + '"></div>' +
+      '<div style="grid-column:span 3"><label>Uhrzeit</label><input data-j="uhrzeit" placeholder="19:30" value="' + esc(j.uhrzeit) + '"></div>' +
+      '<div style="grid-column:span 6"><label>Ort (Name und Adresse)</label><input data-j="ort" placeholder="z. B. Wirtshaus am Sportpark, Straße 1, 12345 Ort" value="' + esc(j.ort) + '"></div>' +
+      '<div style="grid-column:span 6"><label>Vorher (optional)</label><input data-j="vorprogramm" placeholder="z. B. Treffen ab 19:00 Uhr" value="' + esc(j.vorprogramm) + '"></div>' +
       '<div style="grid-column:span 6"><label>Ausweichtermin (optional)</label><input data-j="ausweich" placeholder="z. B. Ausweichtermin bei schlechtem Wetter: Samstag, 16.05." value="' + esc(j.ausweich) + '"></div>' +
       '<label style="grid-column:span 6;display:flex;gap:6px;align-items:center;margin:2px 0;color:var(--text);font-size:14px;white-space:normal">' +
       '<input type="checkbox" data-j="wahljahr"' + (j.wahljahr ? ' checked' : '') + ' style="width:auto"> Wahljahr (Neuwahlen)</label>' +
@@ -1895,7 +1914,7 @@
       /* TOP-Hinweis Wahljahr */
       const hatWahl = /neuwahl|wahlen/i.test(s.tagesordnung);
       $('jToHinweis').textContent = s.wahljahr && !hatWahl ? 'Wahljahr: TOP „Neuwahlen“ fehlt noch.' :
-        (!s.wahljahr && hatWahl ? 'Kein Wahljahr: TOP „Neuwahlen“ ggf. streichen.' : 'Eine Zeile pro TOP. Gilt für Einladung, Aushang und Protokoll.');
+        (!s.wahljahr && hatWahl ? 'Kein Wahljahr: TOPs zu Wahl und Wahlleiter ggf. streichen.' : 'Eine Zeile pro TOP, Unterpunkte mit • oder - beginnen. Gilt für Einladung, Aushang und Protokoll.');
       /* Quorum */
       const n = s.anwesend.length;
       /* Beschlussfähigkeit zählt alle Mitglieder, auch ohne Stimmrecht. */
